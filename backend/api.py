@@ -3,6 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 from datetime import datetime
 
+from handler.authentication import AuthHandler
+from dao.authentication import UserCreate, UserLogin
+
 from backend.dao.vehicles import VehicleCreate, VehicleUpdate
 from backend.handler.vehicles import VehicleHandler
 
@@ -291,3 +294,12 @@ async def get_vehicle_trips(
     to_ts: Optional[datetime] = None,
 ):
     return TripHandler().get_vehicle_trips(vehicle_id, limit, offset, from_ts, to_ts)
+
+# Authentication
+@app.post(f"{API}/authentication/signup", status_code=201)
+async def signup(payload: UserCreate):
+    return AuthHandler().signup(payload)
+
+@app.post(f"{API}/authentication/login")
+async def login(payload: UserLogin):
+    return AuthHandler().login(payload)
