@@ -2,6 +2,9 @@ from fastapi import FastAPI, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional
 
+from handler.authentication import AuthHandler
+from dao.authentication import UserCreate, UserLogin
+
 from dao.vehicles import VehicleCreate, VehicleUpdate
 from handler.vehicles import VehicleHandler
 
@@ -199,3 +202,12 @@ async def update_parking_area(parking_area_id: int, payload: ParkingAreaUpdate):
 @app.delete(f"{API}/parking-areas/{{parking_area_id}}")
 async def delete_parking_area(parking_area_id: int):
     return ParkingAreaHandler().delete_parking_area(parking_area_id)
+
+# Authentication
+@app.post(f"{API}/authentication/signup", status_code=201)
+async def signup(payload: UserCreate):
+    return AuthHandler().signup(payload)
+
+@app.post(f"{API}/authentication/login")
+async def login(payload: UserLogin):
+    return AuthHandler().login(payload)

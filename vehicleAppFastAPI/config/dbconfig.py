@@ -5,9 +5,9 @@ POOL_CONFIG = {
 
 PG_DB_CONFIG = {
     "dbname":   "vehicle_database",
-    "user":     "dbuser",
-    "password": "dbspring26",
+    "user":     "user",
+    "password": "password",
     "host":     "localhost",
-    "port":     5432,
+    "port":     5433,
 }
-SCHEMA = "projectfall2026"
+SCHEMA = "public"
